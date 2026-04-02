@@ -1,0 +1,25 @@
+:root {
+	--accent: #0070f3;
+	--accent-light: #e6f0ff;
+	--border: #e2e8f0;
+	--surface: #f8fafc;
+	--text: #0f172a;
+	--muted: #64748b;
+	--success: #16a34a;
+	--error: #dc2626;
+}
+
+*, *::before, *::after {
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'system-ui', sans-serif;
+	background: #ffffff;
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
