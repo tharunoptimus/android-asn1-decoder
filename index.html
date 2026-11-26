@@ -1,12 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Attestation Decoder</title>
-	</head>
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/main.tsx"></script>
-	</body>
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Attestation Decoder</title>
+	<link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+	<header>
+		<h1>Android Attestation Object Decoder</h1>
+	</header>
+
+	<main>
+		<label class="label" for="input">Attestation Object</label>
+		<textarea id="input" spellcheck="false" placeholder="MII..."></textarea>
+
+		<div class="row">
+			<button id="decodeBtn" class="primary-btn">Decode</button>
+			<button id="clearBtn">Clear</button>
+			<button id="linkBtn" title="Copy a link that opens this page with the object already decoded">Copy
+				link</button>
+			<span class="spacer"></span>
+			<label>Expiry check
+				<select id="refMode">
+					<option value="now">now</option>
+					<option value="custom">a date I enter</option>
+				</select>
+			</label>
+			<input type="text" id="refDate" class="hidden" placeholder="2026-01-01T00:00:00Z" size="22">
+		</div>
+		<div id="message" class="status"></div>
+
+		<div id="output"></div>
+	</main>
+
+	<script src="./js/decoder.js"></script>
+	<script src="./js/attestation-viewer.js"></script>
+</body>
+
 </html>
