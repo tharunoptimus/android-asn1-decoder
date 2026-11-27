@@ -191,7 +191,13 @@ $('linkBtn').addEventListener('click', async () => {
 })
 
 $('refMode').addEventListener('change', () => {
-	$('refDate').classList.toggle('hidden', $('refMode').value !== 'custom')
+	const custom = $('refMode').value === 'custom'
+	$('refDate').classList.toggle('hidden', !custom)
+	if (custom && !$('refDate').value) {
+		const now = new Date()
+		now.setMinutes(now.getMinutes() - now.getTimezoneOffset())
+		$('refDate').value = now.toISOString().slice(0, 16)
+	}
 	if ($('input').value.trim()) decode()
 })
 $('refDate').addEventListener('change', decode)

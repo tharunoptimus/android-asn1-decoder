@@ -8,7 +8,7 @@
 	--text: #0f172a;
 	--muted: #64748b;
 	--faint: #94a3b8;
-	--error: #dc2626;
+	--error: #991b1b;
 	--error-light: #fef2f2;
 	--mono: Consolas, ui-monospace, Menlo, monospace;
 }
@@ -99,7 +99,8 @@ code {
 textarea,
 select,
 button,
-input[type=text] {
+input[type=text],
+input[type=datetime-local] {
 	font: inherit;
 	font-size: 12px;
 	color: var(--text);
@@ -128,7 +129,8 @@ input::placeholder {
 }
 
 select,
-input[type=text] {
+input[type=text],
+input[type=datetime-local] {
 	padding: 6px 10px;
 }
 
